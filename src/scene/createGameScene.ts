@@ -1,7 +1,6 @@
 import {
   Color3,
   Color4,
-  DirectionalLight,
   FreeCamera,
   HemisphericLight,
   MeshBuilder,
@@ -11,6 +10,7 @@ import {
   WebGPUEngine
 } from "@babylonjs/core";
 import { createEnvironment } from "./createEnvironment";
+import { createSunSystem } from "./createSunSystem";
 
 export function createGameScene(engine: WebGPUEngine, canvas: HTMLCanvasElement): Scene {
   const scene = new Scene(engine);
@@ -30,9 +30,7 @@ export function createGameScene(engine: WebGPUEngine, canvas: HTMLCanvasElement)
   ambientLight.diffuse = new Color3(0.72, 0.82, 1);
   ambientLight.groundColor = new Color3(0.12, 0.16, 0.23);
 
-  const sunLight = new DirectionalLight("sun-light", new Vector3(-0.55, -1, 0.4), scene);
-  sunLight.position = new Vector3(18, 30, -14);
-  sunLight.intensity = 2.1;
+  const sunSystem = createSunSystem(scene);
 
   const platformMaterial = new PBRMaterial("platform-material", scene);
   platformMaterial.albedoColor = new Color3(0.16, 0.23, 0.34);
@@ -91,6 +89,15 @@ export function createGameScene(engine: WebGPUEngine, canvas: HTMLCanvasElement)
   }, scene);
   tower.position.set(-6.5, 11, 4.5);
   tower.material = platformMaterial;
+
+  for (const mesh of scene.meshes) {
+    if (mesh.name.startsWith("sun-")) {
+      continue;
+    }
+
+    mesh.receiveShadows = true;
+    sunSystem.shadows.addShadowCaster(mesh);
+  }
 
   return scene;
 }
