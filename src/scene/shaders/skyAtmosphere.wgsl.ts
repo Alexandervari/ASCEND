@@ -91,7 +91,7 @@ fn main(input: FragmentInputs) -> FragmentOutputs {
     let horizonHaze = exp(-abs(elevation) * 7.5);
     skyColor = mix(skyColor, vec3<f32>(0.88, 0.77, 0.65), horizonHaze * 0.2);
 
-    let sunDisc = smoothstep(0.999981, 0.999991, sunAlignment);
+    let sunDisc = smoothstep(0.99994, 0.999975, sunAlignment);
     let sunHalo = exp((sunAlignment - 1.0) * 900.0);
     let wideGlow = exp((sunAlignment - 1.0) * 115.0);
     let mieScattering = pow(sunAlignment, 18.0) * 0.16;
@@ -133,4 +133,4 @@ fn main(input: FragmentInputs) -> FragmentOutputs {
 
     fragmentOutputs.color = vec4<f32>(tonemapAces(skyColor), 1.0);
 }
-`;
+`
