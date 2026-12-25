@@ -15,8 +15,6 @@ import { createSunSystem } from "./createSunSystem";
 export function createGameScene(engine: WebGPUEngine, canvas: HTMLCanvasElement): Scene {
   const scene = new Scene(engine);
   scene.clearColor = new Color4(0.56, 0.68, 0.82, 1);
-  createEnvironment(scene);
-
   const camera = new FreeCamera("game-camera", new Vector3(12, 10, -19), scene);
   camera.setTarget(new Vector3(0, 4, 0));
   camera.attachControl(canvas, true);
@@ -24,6 +22,8 @@ export function createGameScene(engine: WebGPUEngine, canvas: HTMLCanvasElement)
   camera.angularSensibility = 3500;
   camera.minZ = 0.1;
   camera.maxZ = 1200;
+
+  createEnvironment(scene, camera);
 
   const ambientLight = new HemisphericLight("ambient-light", new Vector3(0, 1, 0), scene);
   ambientLight.intensity = 0.8;
@@ -91,7 +91,7 @@ export function createGameScene(engine: WebGPUEngine, canvas: HTMLCanvasElement)
   tower.material = platformMaterial;
 
   for (const mesh of scene.meshes) {
-    if (mesh.name.startsWith("sun-")) {
+    if (mesh.name === "ascend-sky-dome") {
       continue;
     }
 
