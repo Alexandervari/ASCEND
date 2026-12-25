@@ -35,7 +35,7 @@ export class GameApp {
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
-    private readonly interfaceRoot: HTMLElement
+    interfaceRoot: HTMLElement
   ) {
     this.loadingScreen = new LoadingScreen(interfaceRoot);
   }
