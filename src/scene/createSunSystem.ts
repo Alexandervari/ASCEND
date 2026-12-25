@@ -58,7 +58,7 @@ export function createSunSystem(scene: Scene): SunSystem {
 
   const rayOffsets = [-8, 0, 8];
 
-  for (let index = 0; index < rayOffsets.length; index += 1) {
+  rayOffsets.forEach((offset, index) => {
     const ray = MeshBuilder.CreateCylinder(`sun-ray-${index}`, {
       height: 42,
       diameterTop: 0.12,
@@ -67,14 +67,14 @@ export function createSunSystem(scene: Scene): SunSystem {
     }, scene);
 
     ray.position.set(
-      sunPosition.x + rayOffsets[index],
+      sunPosition.x + offset,
       sunPosition.y - 25,
       sunPosition.z + index * 2
     );
     ray.rotation.z = 0.16 + index * 0.035;
     ray.material = rayMaterial;
     ray.isPickable = false;
-  }
+  });
 
   const shadows = new ShadowGenerator(2048, light);
   shadows.useBlurExponentialShadowMap = true;
