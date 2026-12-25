@@ -8,7 +8,7 @@ import {
 } from "@babylonjs/core";
 import { ShaderStore } from "@babylonjs/core/Engines/shaderStore";
 import { ShaderLanguage } from "@babylonjs/core/Materials/shaderLanguage";
-import { skyFragmentShader, skyVertexShader } from "./shaders/skyAtmosphere.wgsl";
+import { skyFragmentShader, skyVertexShader } from "./shaders/skyAtmosphere.wgsl.ts";
 
 const ENVIRONMENT_URL = "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloppenheim_05_puresky_2k.hdr";
 const SUN_DIRECTION = new Vector3(-0.36, 0.86, 0.36).normalize();
