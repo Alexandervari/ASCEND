@@ -1,5 +1,7 @@
 import {
   AbstractMesh,
+  Color3,
+  PBRMaterial,
   Scene,
   SceneLoader,
   TransformNode,
@@ -21,13 +23,13 @@ type AssetPlacement = {
 };
 
 const PLACEMENTS: AssetPlacement[] = [
-  { id: "modular_fire_escape", position: new Vector3(-7, 0, 5), maxDimension: 9, rotationY: -0.35 },
-  { id: "modular_factory_facade", position: new Vector3(-21, 1, 8), maxDimension: 23, rotationY: 0.2 },
-  { id: "modular_urban_apartments_facade", position: new Vector3(22, 0, 12), maxDimension: 25, rotationY: -0.25 },
-  { id: "modular_chainlink_fence", position: new Vector3(-9, 0, -7), maxDimension: 9, rotationY: 0.15 },
-  { id: "modular_industrial_pipes_01", position: new Vector3(8, 1, 7), maxDimension: 8, rotationY: 0.5 },
-  { id: "modular_wooden_pier", position: new Vector3(8, 0, -9), maxDimension: 10, rotationY: Math.PI * 0.5 },
-  { id: "Barrel_01", position: new Vector3(3.5, 0, 2.5), maxDimension: 1.5 }
+  { id: "modular_fire_escape", position: new Vector3(-12, 0, 5), maxDimension: 12, rotationY: -0.25 },
+  { id: "modular_factory_facade", position: new Vector3(-34, 0, 25), maxDimension: 32, rotationY: 0.12 },
+  { id: "modular_urban_apartments_facade", position: new Vector3(35, 0, 30), maxDimension: 34, rotationY: -0.12 },
+  { id: "modular_chainlink_fence", position: new Vector3(-15, 0, -5), maxDimension: 15, rotationY: 0.05 },
+  { id: "modular_industrial_pipes_01", position: new Vector3(13, 0, 11), maxDimension: 13, rotationY: 0.35 },
+  { id: "modular_wooden_pier", position: new Vector3(14, 0, -8), maxDimension: 16, rotationY: Math.PI * 0.5 },
+  { id: "Barrel_01", position: new Vector3(5, 0, 5), maxDimension: 1.8 }
 ];
 
 function getAssetBounds(meshes: AbstractMesh[]) {
@@ -54,6 +56,29 @@ function getAssetBounds(meshes: AbstractMesh[]) {
     maximum,
     center: minimum.clone().addInPlace(maximum).scaleInPlace(0.5)
   };
+}
+
+function prepareAssetMaterials(scene: Scene, meshes: AbstractMesh[]): void {
+  for (const mesh of meshes) {
+    const material = mesh.material;
+    if (!(material instanceof PBRMaterial)) {
+      continue;
+    }
+
+    material.albedoColor = Color3.White();
+    material.metallic = Math.min(material.metallic, 0.12);
+    material.roughness = Math.max(material.roughness, 0.72);
+
+    if (!material.albedoTexture) {
+      material.albedoColor = new Color3(0.68, 0.7, 0.72);
+      material.emissiveColor = new Color3(0.045, 0.05, 0.055);
+    }
+
+    if (scene.environmentTexture) {
+      material.environmentTexture = scene.environmentTexture;
+      material.environmentIntensity = Math.max(material.environmentIntensity, 1);
+    }
+  }
 }
 
 async function loadAsset(scene: Scene, asset: AssetManifestEntry, placement: AssetPlacement): Promise<void> {
@@ -88,6 +113,8 @@ async function loadAsset(scene: Scene, asset: AssetManifestEntry, placement: Ass
   const groundedCenter = placement.position.add(new Vector3(0, scaledHeight * 0.5, 0));
   root.position.copyFrom(groundedCenter.subtract(scaledBounds.center));
   root.computeWorldMatrix(true);
+
+  prepareAssetMaterials(scene, imported.meshes);
 
   for (const mesh of imported.meshes) {
     mesh.isPickable = false;
