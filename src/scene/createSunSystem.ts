@@ -2,9 +2,9 @@ import {
   Color3,
   DirectionalLight,
   Scene,
-  ShadowGenerator,
-  Vector3
+  ShadowGenerator
 } from "@babylonjs/core";
+import { ATMOSPHERE_SETTINGS, getSunDirection } from "./atmosphereSettings";
 
 export interface SunSystem {
   light: DirectionalLight;
@@ -12,22 +12,22 @@ export interface SunSystem {
 }
 
 export function createSunSystem(scene: Scene): SunSystem {
-  const sunPosition = new Vector3(-240, 570, 340);
-  const lightDirection = new Vector3(0.36, -0.86, -0.36).normalize();
-
+  const sunDirection = getSunDirection();
+  const lightDirection = sunDirection.scale(-1);
   const light = new DirectionalLight("sun-light", lightDirection, scene);
-  light.position.copyFrom(sunPosition);
-  light.intensity = 2.35;
-  light.diffuse = new Color3(1, 0.86, 0.7);
-  light.specular = new Color3(1, 0.91, 0.78);
+
+  light.position.copyFrom(sunDirection.scale(600));
+  light.intensity = 2.0;
+  light.diffuse = new Color3(1.0, 0.89, 0.76);
+  light.specular = new Color3(1.0, 0.94, 0.84);
   light.autoUpdateExtends = true;
 
-  const shadows = new ShadowGenerator(1024, light);
+  const shadows = new ShadowGenerator(ATMOSPHERE_SETTINGS.shadowMapSize, light);
   shadows.useBlurExponentialShadowMap = true;
-  shadows.blurKernel = 16;
-  shadows.bias = 0.0004;
-  shadows.normalBias = 0.015;
-  shadows.darkness = 0.22;
+  shadows.blurKernel = 24;
+  shadows.bias = 0.00035;
+  shadows.normalBias = 0.02;
+  shadows.darkness = 0.18;
 
   return { light, shadows };
 }
