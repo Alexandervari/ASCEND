@@ -2,10 +2,8 @@ import type { Scene } from "@babylonjs/core";
 import { WebGPUEngine } from "@babylonjs/core/Engines/webgpuEngine";
 import { createEngine } from "../engine/createEngine";
 import { createGameScene } from "../scene/createGameScene";
-import { LoadingScreen } from "../ui/LoadingScreen";
 
 export class GameApp {
-  private readonly loadingScreen: LoadingScreen;
   private engine: WebGPUEngine | null = null;
   private scene: Scene | null = null;
 
@@ -33,37 +31,21 @@ export class GameApp {
     this.engine = null;
   };
 
-  constructor(
-    private readonly canvas: HTMLCanvasElement,
-    interfaceRoot: HTMLElement
-  ) {
-    this.loadingScreen = new LoadingScreen(interfaceRoot);
-  }
+  constructor(private readonly canvas: HTMLCanvasElement) {}
 
   async initialize(): Promise<void> {
-    this.loadingScreen.show("INITIALIZING WEBGPU");
-
     try {
       this.engine = await createEngine(this.canvas);
       this.scene = createGameScene(this.engine, this.canvas);
-
-      this.loadingScreen.show("BUILDING GAME SCENE");
-      await this.scene.whenReadyAsync();
 
       this.engine.runRenderLoop(this.renderFrame);
       window.addEventListener("resize", this.resize);
       window.addEventListener("pagehide", this.dispose, { once: true });
 
       this.engine.resize();
-      this.loadingScreen.hide();
     } catch (error) {
       this.dispose();
-
-      const message = error instanceof Error
-        ? error.message
-        : "An unknown initialization error occurred.";
-
-      this.loadingScreen.showError(message);
+      console.error("ASCEND initialization failed.", error);
     }
   }
 }
