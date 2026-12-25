@@ -1,6 +1,5 @@
 import {
   ACESFilmicToneMapping,
-  AmbientLight,
   Color,
   DirectionalLight,
   GridHelper,
