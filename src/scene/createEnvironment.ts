@@ -51,7 +51,6 @@ export function createEnvironment(scene: Scene, camera: Camera): void {
 
   skyMaterial.backFaceCulling = false;
   skyMaterial.disableDepthWrite = true;
-  skyMaterial.disableLighting = true;
   skyMaterial.fogEnabled = false;
   skyMaterial.setVector3("sunDirection", SUN_DIRECTION);
   skyMaterial.setVector3("cameraPosition", camera.globalPosition);
