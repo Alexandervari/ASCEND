@@ -49,7 +49,11 @@ function getAssetBounds(meshes: AbstractMesh[]) {
     maximum.maximizeInPlace(bounds.maximumWorld);
   }
 
-  return { minimum, maximum, center: minimum.add(maximum).scale(0.5) };
+  return {
+    minimum,
+    maximum,
+    center: minimum.clone().addInPlace(maximum).scaleInPlace(0.5)
+  };
 }
 
 async function loadAsset(scene: Scene, asset: AssetManifestEntry, placement: AssetPlacement): Promise<void> {
@@ -80,7 +84,9 @@ async function loadAsset(scene: Scene, asset: AssetManifestEntry, placement: Ass
   root.computeWorldMatrix(true);
 
   const scaledBounds = getAssetBounds(imported.meshes);
-  root.position.copyFrom(placement.position.subtract(scaledBounds.center));
+  const scaledHeight = scaledBounds.maximum.y - scaledBounds.minimum.y;
+  const groundedCenter = placement.position.add(new Vector3(0, scaledHeight * 0.5, 0));
+  root.position.copyFrom(groundedCenter.subtract(scaledBounds.center));
   root.computeWorldMatrix(true);
 
   for (const mesh of imported.meshes) {
