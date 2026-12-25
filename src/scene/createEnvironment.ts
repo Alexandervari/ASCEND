@@ -43,8 +43,7 @@ export function createEnvironment(scene: Scene, camera: Camera): void {
     },
     {
       attributes: ["position"],
-      uniforms: ["sunDirection", "cameraPosition", "time", "cloudCoverage"],
-      uniformBuffers: ["Scene", "Mesh"],
+      uniforms: ["world", "viewProjection", "sunDirection", "cameraPosition", "time", "cloudCoverage"],
       shaderLanguage: ShaderLanguage.WGSL
     }
   );
