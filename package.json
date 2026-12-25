@@ -11,7 +11,8 @@
     "assets:polyhaven": "node tools/download-polyhaven-assets.mjs"
   },
   "dependencies": {
-    "@babylonjs/core": "^9.40.0"
+    "@babylonjs/core": "^9.40.0",
+    "@babylonjs/loaders": "^9.40.0"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
