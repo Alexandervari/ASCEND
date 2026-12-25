@@ -10,7 +10,7 @@ export class GameApp {
   private scene: Scene | null = null;
 
   private readonly renderFrame = (): void => {
-    if (this.scene && !this.scene.isDisposed()) {
+    if (this.scene && !this.scene.isDisposed) {
       this.scene.render();
     }
   };
