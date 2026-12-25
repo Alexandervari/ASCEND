@@ -10,6 +10,7 @@ import {
   WebGPUEngine
 } from "@babylonjs/core";
 import { createEnvironment } from "./createEnvironment";
+import { createPolyHavenEnvironment } from "./createPolyHavenEnvironment";
 import { createSunSystem } from "./createSunSystem";
 
 export function createGameScene(engine: WebGPUEngine, canvas: HTMLCanvasElement): Scene {
@@ -24,6 +25,9 @@ export function createGameScene(engine: WebGPUEngine, canvas: HTMLCanvasElement)
   camera.maxZ = 1200;
 
   createEnvironment(scene, camera);
+  void createPolyHavenEnvironment(scene).catch(error => {
+    console.error("ASCEND Poly Haven environment initialization failed.", error);
+  });
 
   const ambientLight = new HemisphericLight("ambient-light", new Vector3(0, 1, 0), scene);
   ambientLight.intensity = 0.8;
