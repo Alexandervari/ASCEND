@@ -38,4 +38,6 @@ npm run preview
 
 ## Current Milestone
 
-The initial foundation includes the application bootstrap, WebGPU initialization, a procedural 3D menu scene, loading and error states, and the first main menu interface.
+The project now includes a direct 3D scene bootstrap, a procedural WGSL atmosphere, animated procedural clouds, a visible solar disc and halo, synchronized directional sunlight, filtered shadows, HDR environment lighting, and distance fog.
+
+See [Atmosphere Architecture](docs/atmosphere.md) for the rendering design and current scope.
