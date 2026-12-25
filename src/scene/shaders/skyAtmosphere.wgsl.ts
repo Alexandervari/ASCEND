@@ -42,12 +42,12 @@ fn cloudFbm(p: vec2<f32>) -> f32 {
     var position = p;
     var amplitude = 0.55;
     var value = 0.0;
-    for (var octave = 0; octave < 4; octave = octave + 1) {
+    for (var octave = 0; octave < 3; octave = octave + 1) {
         value += noise2(position) * amplitude;
         position = position * 2.03 + vec2<f32>(17.17, 9.23);
         amplitude *= 0.5;
     }
-    return value / 0.9375;
+    return value / 0.9625;
 }
 
 fn cloudDensity(worldPosition: vec3<f32>) -> f32 {
@@ -56,8 +56,8 @@ fn cloudDensity(worldPosition: vec3<f32>) -> f32 {
     let drift = vec2<f32>(uniforms.time * 0.0045, uniforms.time * 0.0018);
     let cloudUv = worldPosition.xz * 0.00175 + drift;
     let broadShape = cloudFbm(cloudUv);
-    let detail = cloudFbm(cloudUv * 2.8 + vec2<f32>(8.7, 3.4));
-    let shape = broadShape * 0.78 + detail * 0.22;
+    let detail = noise2(cloudUv * 6.2 + vec2<f32>(8.7, 3.4));
+    let shape = broadShape * 0.84 + detail * 0.16;
     let density = smoothstep(uniforms.cloudCoverage, uniforms.cloudCoverage + 0.2, shape);
     return density * verticalProfile * 1.25;
 }
@@ -93,12 +93,12 @@ fn main(input : FragmentInputs) -> FragmentOutputs {
             var transmittance = 1.0;
             var accumulatedCloud = vec3<f32>(0.0);
             let cloudLight = 0.28 + 0.72 * max(dot(sunDirection, normalize(vec3<f32>(0.25, 0.9, -0.2))), 0.0);
-            for (var stepIndex = 0; stepIndex < 14; stepIndex = stepIndex + 1) {
-                let stepFraction = (f32(stepIndex) + 0.5) / 14.0;
+            for (var stepIndex = 0; stepIndex < 8; stepIndex = stepIndex + 1) {
+                let stepFraction = (f32(stepIndex) + 0.5) / 8.0;
                 let distanceAlongRay = mix(cloudEntry, cloudExit, stepFraction);
                 let samplePosition = uniforms.cameraPosition + rayDirection * distanceAlongRay;
                 let density = cloudDensity(samplePosition);
-                let sampleAlpha = 1.0 - exp(-density * 0.105);
+                let sampleAlpha = 1.0 - exp(-density * 0.17);
                 let forwardLight = pow(max(dot(rayDirection, sunDirection), 0.0), 5.0);
                 let silverLining = pow(max(dot(normalize(vec3<f32>(samplePosition.x, 0.35, samplePosition.z)), sunDirection), 0.0), 5.0);
                 let cloudBase = vec3<f32>(0.36, 0.43, 0.55);
