@@ -3,13 +3,112 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080d18" />
-    <meta name="description" content="ASCEND is a 3D vertical climbing adventure." />
-    <title>ASCEND</title>
+    <meta name="theme-color" content="#101318" />
+    <meta name="description" content="A browser-based football character animation studio." />
+    <title>Football Animation Studio</title>
   </head>
   <body>
-    <div id="app">
-      <canvas id="game-canvas" aria-label="ASCEND 3D game scene"></canvas>
+    <div class="studio">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">F</div>
+          <div>
+            <div class="brand-name">FOOTBALL <span>ANIMATION STUDIO</span></div>
+            <div class="brand-subtitle">CHARACTER WORKSPACE</div>
+          </div>
+        </div>
+        <div class="topbar-center">
+          <span class="status-dot"></span>
+          <span>LOCAL PROJECT</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="toolbar-button" id="reset-view" type="button">Reset View</button>
+          <div class="avatar">A</div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel left-panel">
+          <div class="panel-heading">
+            <span>SCENE</span>
+            <span class="muted">01</span>
+          </div>
+          <div class="scene-card active">
+            <span class="scene-icon">◈</span>
+            <span>Football Character</span>
+            <span class="visibility">●</span>
+          </div>
+          <div class="panel-heading section-heading">
+            <span>CHARACTER RIG</span>
+            <span class="muted">12</span>
+          </div>
+          <div class="hierarchy" id="rig-hierarchy">
+            <div class="tree-row"><span class="tree-chevron">⌄</span><span class="tree-icon">◇</span> Root</div>
+            <div class="tree-row indent-1"><span class="tree-chevron">⌄</span><span class="tree-icon">◇</span> Hips</div>
+            <div class="tree-row indent-2"><span class="tree-icon">◇</span> Spine</div>
+            <div class="tree-row indent-3"><span class="tree-icon">◇</span> Chest</div>
+            <div class="tree-row indent-4"><span class="tree-icon">◇</span> Head</div>
+            <div class="tree-row indent-2"><span class="tree-icon">◇</span> Left Leg</div>
+            <div class="tree-row indent-2"><span class="tree-icon">◇</span> Right Leg</div>
+            <div class="tree-row indent-2"><span class="tree-icon">◇</span> Left Arm</div>
+            <div class="tree-row indent-2"><span class="tree-icon">◇</span> Right Arm</div>
+          </div>
+          <div class="panel-footer">
+            <span class="footer-indicator"></span>
+            <span>PROCEDURAL RIG</span>
+          </div>
+        </aside>
+
+        <section class="viewport-panel">
+          <div class="viewport-toolbar">
+            <div class="viewport-label"><span class="live-dot"></span> 3D VIEWPORT</div>
+            <div class="viewport-tools"><span>PERSP</span><span>·</span><span>GRID</span></div>
+          </div>
+          <div class="viewport" id="viewport">
+            <canvas id="scene-canvas"></canvas>
+            <div class="viewport-hint">DRAG TO ORBIT <span>·</span> SCROLL TO ZOOM</div>
+            <div class="axis-indicator"><span class="axis-x">X</span><span class="axis-y">Y</span><span class="axis-z">Z</span></div>
+          </div>
+          <div class="timeline">
+            <div class="timeline-header">
+              <div class="timeline-title">TIMELINE <span>—</span> ANIMATION TRACKS</div>
+              <div class="timeline-meta">30 FPS <span>·</span> 0–120 FRAMES</div>
+            </div>
+            <div class="timeline-ruler">
+              <span>0</span><span>15</span><span>30</span><span>45</span><span>60</span><span>75</span><span>90</span><span>105</span><span>120</span>
+            </div>
+            <div class="timeline-track"><span class="track-name">Root Motion</span><div class="track-line"></div></div>
+            <div class="timeline-track"><span class="track-name">Body Rig</span><div class="track-line"></div></div>
+            <div class="timeline-track"><span class="track-name">Leg Controls</span><div class="track-line"></div></div>
+            <div class="timeline-track"><span class="track-name">Arm Controls</span><div class="track-line"></div></div>
+          </div>
+        </section>
+
+        <aside class="panel right-panel">
+          <div class="panel-heading"><span>INSPECTOR</span><span class="muted">—</span></div>
+          <div class="inspector-empty">
+            <div class="inspector-glyph">⌖</div>
+            <div class="inspector-title">Rig Foundation</div>
+            <p>Select a joint in the scene hierarchy to inspect its transform.</p>
+          </div>
+          <div class="property-section">
+            <div class="property-heading">TRANSFORM</div>
+            <div class="property-row"><span>Position</span><span class="property-value">0.00 / 0.00 / 0.00</span></div>
+            <div class="property-row"><span>Rotation</span><span class="property-value">0.00 / 0.00 / 0.00</span></div>
+            <div class="property-row"><span>Scale</span><span class="property-value">1.00 / 1.00 / 1.00</span></div>
+          </div>
+          <div class="property-section">
+            <div class="property-heading">ANIMATION</div>
+            <div class="empty-track">No animation created yet</div>
+          </div>
+          <div class="panel-footer"><span class="footer-indicator"></span><span>READY FOR KEYFRAMES</span></div>
+        </aside>
+      </main>
+      <footer class="statusbar">
+        <span>FOOTBALL ANIMATION STUDIO</span>
+        <span>THREE.JS <b>·</b> WEBGL 2 <b>·</b> TYPESCRIPT</span>
+        <span id="render-status">INITIALIZING VIEWPORT</span>
+      </footer>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

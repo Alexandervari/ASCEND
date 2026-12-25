@@ -1,12 +1,16 @@
 import "./styles.css";
-import { GameApp } from "./app/GameApp";
+import { StudioApp } from "./app/StudioApp";
 
-const canvas = document.querySelector<HTMLCanvasElement>("#game-canvas");
+const canvas = document.querySelector<HTMLCanvasElement>("#scene-canvas");
+const status = document.querySelector<HTMLElement>("#render-status");
+const resetButton = document.querySelector<HTMLButtonElement>("#reset-view");
 
-if (!canvas) {
-  throw new Error("ASCEND game canvas is missing.");
+if (!canvas || !status || !resetButton) {
+  throw new Error("Studio interface is incomplete.");
 }
 
-const app = new GameApp(canvas);
+const studio = new StudioApp(canvas, status);
+studio.initialize();
 
-void app.initialize();
+resetButton.addEventListener("click", () => studio.resetView());
+window.addEventListener("pagehide", () => studio.dispose(), { once: true });

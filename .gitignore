@@ -1,56 +1,13 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-lerna-debug.log*
-
-# Diagnostic reports
-report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
-
-# Runtime data
-pids
-*.pid
-*.seed
-*.pid.lock
-
-# Dependency directories
 node_modules/
-jspm_packages/
-bower_components/
-
-# TypeScript and build output
+dist/
+.vite/
 *.tsbuildinfo
 coverage/
 .nyc_output/
-dist/
-.vite/
-build/
-
-# Tool caches
-.npm/
-.cache/
-.parcel-cache/
-.next/
-.nuxt/
-.output/
-.turbo/
-.nx/cache/
-
-# Environment files
 .env
 .env.*
 !.env.example
-
-# Editors and operating systems
-.vscode-test/
 .DS_Store
 Thumbs.db
-
-# Vite generated files
-vite.config.js.timestamp-*
-vite.config.ts.timestamp-*
-
-# Downloaded Poly Haven source assets
-public/assets/polyhaven/
+.vscode/
+.idea/

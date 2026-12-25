@@ -1,12 +1,18 @@
-# ASCEND
+# Football Animation Studio
 
-ASCEND is a 3D vertical climbing adventure built with Babylon.js, WebGPU, TypeScript, and Vite.
+A browser-based 3D workspace for creating original football character rigs and animations.
+
+## Stack
+
+- Three.js
+- TypeScript
+- WebGL 2
+- Vite
 
 ## Requirements
 
 - Node.js 20.19+ or 22.12+
-- A browser with WebGPU support
-- Hardware acceleration enabled
+- A modern browser with WebGL 2 support
 
 ## Development
 
@@ -22,22 +28,16 @@ npm run typecheck
 npm run build
 ```
 
-## Production Preview
+## Project Direction
 
-```bash
-npm run preview
-```
+The studio will focus on original, procedurally authored football animation. No premade animation packs are part of the workflow.
 
-## Technology
+## Initial Foundation
 
-- Babylon.js for the 3D engine
-- WebGPU for rendering
-- WGSL for custom GPU shaders
-- TypeScript for application and gameplay systems
-- Vite for development and production builds
+- Three.js viewport
+- Orbit camera controls
+- Procedural articulated mannequin
+- Basic rig hierarchy display
+- Responsive studio layout
 
-## Current Milestone
-
-The project now includes a direct 3D scene bootstrap, a procedural WGSL atmosphere, animated procedural clouds, a visible solar disc and halo, synchronized directional sunlight, filtered shadows, HDR environment lighting, and distance fog.
-
-See [Atmosphere Architecture](docs/atmosphere.md) for the rendering design and current scope.
+The next milestone is a custom keyframe timeline and an animation controller for the procedural rig.
