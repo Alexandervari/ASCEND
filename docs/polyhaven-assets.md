@@ -30,7 +30,7 @@ npm run assets:polyhaven -- --force
 
 All downloaded Poly Haven assets are CC0. The importer uses the public Poly Haven API with an ASCEND-specific User-Agent. The API is used only during development-time asset acquisition; downloaded assets are stored locally with the game.
 
-The imported models are source assets, not a finished level. Their scale, pivots, collision meshes, materials and placement must be reviewed in Blender before they are used as gameplay geometry.
+The downloaded files are intentionally excluded from Git because source models and textures can be large. Each developer downloads the same selected assets locally with the importer. The imported models are source assets, not a finished level. Their scale, pivots, collision meshes, materials and placement must be reviewed in Blender before they are used as gameplay geometry.
 
 Poly Haven: https://polyhaven.com
 License: https://polyhaven.com/license
