@@ -15,8 +15,8 @@ export interface SunSystem {
 }
 
 export function createSunSystem(scene: Scene): SunSystem {
-  const sunPosition = new Vector3(33, 58, -24);
-  const lightDirection = new Vector3(-0.48, -0.86, 0.2).normalize();
+  const sunPosition = new Vector3(-24, 48, 34);
+  const lightDirection = new Vector3(0.36, -0.86, -0.36).normalize();
 
   const light = new DirectionalLight("sun-light", lightDirection, scene);
   light.position = sunPosition;
