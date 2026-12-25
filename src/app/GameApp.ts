@@ -1,43 +1,67 @@
+import type { Scene } from "@babylonjs/core";
+import { WebGPUEngine } from "@babylonjs/core/Engines/webgpuEngine";
 import { createEngine } from "../engine/createEngine";
-import { createMenuScene } from "../scene/createMenuScene";
+import { createGameScene } from "../scene/createGameScene";
 import { LoadingScreen } from "../ui/LoadingScreen";
-import { MainMenu } from "../ui/MainMenu";
 
 export class GameApp {
   private readonly loadingScreen: LoadingScreen;
-  private readonly mainMenu: MainMenu;
+  private engine: WebGPUEngine | null = null;
+  private scene: Scene | null = null;
+
+  private readonly renderFrame = (): void => {
+    if (this.scene && !this.scene.isDisposed()) {
+      this.scene.render();
+    }
+  };
+
+  private readonly resize = (): void => {
+    this.engine?.resize();
+  };
+
+  private readonly dispose = (): void => {
+    window.removeEventListener("resize", this.resize);
+
+    if (this.engine) {
+      this.engine.stopRenderLoop(this.renderFrame);
+    }
+
+    this.scene?.dispose();
+    this.engine?.dispose();
+
+    this.scene = null;
+    this.engine = null;
+  };
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
     private readonly interfaceRoot: HTMLElement
   ) {
     this.loadingScreen = new LoadingScreen(interfaceRoot);
-    this.mainMenu = new MainMenu(interfaceRoot);
   }
 
   async initialize(): Promise<void> {
-    this.loadingScreen.show("INITIALIZING GRAPHICS");
+    this.loadingScreen.show("INITIALIZING WEBGPU");
 
     try {
-      const engine = await createEngine(this.canvas);
-      const scene = createMenuScene(engine, this.canvas);
+      this.engine = await createEngine(this.canvas);
+      this.scene = createGameScene(this.engine, this.canvas);
 
-      this.loadingScreen.show("PREPARING ASCEND");
-      await scene.whenReadyAsync();
+      this.loadingScreen.show("BUILDING GAME SCENE");
+      await this.scene.whenReadyAsync();
 
-      engine.runRenderLoop(() => {
-        if (!scene.isDisposed()) {
-          scene.render();
-        }
-      });
+      this.engine.runRenderLoop(this.renderFrame);
+      window.addEventListener("resize", this.resize);
+      window.addEventListener("pagehide", this.dispose, { once: true });
 
-      window.addEventListener("resize", () => engine.resize());
-
+      this.engine.resize();
       this.loadingScreen.hide();
-      this.mainMenu.show();
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "An unknown initialization error occurred.";
+      this.dispose();
+
+      const message = error instanceof Error
+        ? error.message
+        : "An unknown initialization error occurred.";
 
       this.loadingScreen.showError(message);
     }
