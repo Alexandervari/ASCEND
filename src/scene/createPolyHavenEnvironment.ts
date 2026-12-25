@@ -1,4 +1,5 @@
 import {
+  AbstractMesh,
   Scene,
   SceneLoader,
   TransformNode,
@@ -29,7 +30,7 @@ const PLACEMENTS: AssetPlacement[] = [
   { id: "Barrel_01", position: new Vector3(3.5, 0, 2.5), maxDimension: 1.5 }
 ];
 
-function getAssetBounds(meshes: Awaited<ReturnType<typeof SceneLoader.ImportMeshAsync>>["meshes"]) {
+function getAssetBounds(meshes: AbstractMesh[]) {
   const visibleMeshes = meshes.filter(mesh => mesh.getTotalVertices() > 0);
   if (visibleMeshes.length === 0) {
     throw new Error("The imported asset contains no renderable meshes.");
