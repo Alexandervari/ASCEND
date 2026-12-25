@@ -10,13 +10,12 @@ import {
   Vector3,
   WebGPUEngine
 } from "@babylonjs/core";
+import { createEnvironment } from "./createEnvironment";
 
 export function createGameScene(engine: WebGPUEngine, canvas: HTMLCanvasElement): Scene {
   const scene = new Scene(engine);
-  scene.clearColor = new Color4(0.035, 0.055, 0.09, 1);
-  scene.fogMode = Scene.FOGMODE_EXP;
-  scene.fogDensity = 0.008;
-  scene.fogColor = new Color3(0.035, 0.055, 0.09);
+  scene.clearColor = new Color4(0.56, 0.68, 0.82, 1);
+  createEnvironment(scene);
 
   const camera = new FreeCamera("game-camera", new Vector3(12, 10, -19), scene);
   camera.setTarget(new Vector3(0, 4, 0));
@@ -24,7 +23,7 @@ export function createGameScene(engine: WebGPUEngine, canvas: HTMLCanvasElement)
   camera.speed = 0.45;
   camera.angularSensibility = 3500;
   camera.minZ = 0.1;
-  camera.maxZ = 500;
+  camera.maxZ = 1200;
 
   const ambientLight = new HemisphericLight("ambient-light", new Vector3(0, 1, 0), scene);
   ambientLight.intensity = 0.8;
